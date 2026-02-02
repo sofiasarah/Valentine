@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Title -->
+  <title>valentine</title>
+
+  <!-- Fullscreen Mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 720px;
+      width: 90%;
+      padding: 40px;
+      background: rgba(255,255,255,0.93);
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(233, 30, 99, 0.2);
+      animation: fadeIn 1s ease;
+      position: relative;
+    }
+
+    .hidden { display: none; }
+
+    .message,
+    .final-message,
+    h1 { font-family: 'Playfair Display', serif; }
+
+    .message,
+    .final-message {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 40px;
+    }
+
+    .go-on {
+      background: none;
+      border: none;
+      color: #e91e63;
+      font-size: 22px;
+      font-family: 'Playfair Display', serif;
+      cursor: pointer;
+      margin-top: 25px;
+    }
+
+    .go-on:hover { opacity: 0.7; }
+
+    .yesBtn {
+      position: absolute;
+      background: white;
+      border: 2px solid #ff4d6d;
+      color: #ff4d6d;
+      padding: 12px 36px;
+      border-radius: 40px;
+      font-size: 18px;
+      font-family: 'Playfair Display', serif;
+      cursor: pointer;
+      transition: transform 1.5s ease;
+    }
+
+    .yesBtn:hover {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Music -->
+  <audio id="loveSong" src="2efccff8-e2d2-40b3-b6e0-1189eae15abb.m4a"></audio>
+
+  <!-- STEP 1 -->
+  <div class="container" id="step1">
+    <p class="message">
+      It took me long enough to realize that it had to be you in the end,
+      and we are here now, and that’s what matters.
+      I promise to keep our love strong, sweet, and long-lasting,
+      hoping to spend a lifetime with you.
+      <br><br>
+      But before that… I have a question.
+    </p>
+
+    <button id="goOnBtn" class="go-on">
+      go on .. 💗
+    </button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="container hidden" id="step2">
+    <h1>Will you be my Valentine, my beloved? 💕</h1>
+
+    <button class="yesBtn floating" aria-label="Yes">yes</button>
+    <button class="yesBtn floating" aria-label="Yes">yes</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="container hidden" id="step3">
+    <p class="final-message">
+      Yayyy — the only right answer. Good job, cookie
+      (as if you had any other option…).<br><br>
+      Our first Valentine together, celebrating our love.
+      Little do you know, because of you,
+      I celebrate it every single day.
+      I hope I can make you as happy as you make me.<br><br>
+      For all the years to come,
+      I want all my Valentines to be you too.<br><br>
+      I love you, Vero — my darling, my baby, my lover 💖
+    </p>
+  </div>
+
+  <div id="hearts"></div>
+
+  <script>
+    const goOnBtn = document.getElementById("goOnBtn");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
+    const heartsContainer = document.getElementById("hearts");
+    const song = document.getElementById("loveSong");
+    const yesButtons = document.querySelectorAll(".floating");
+
+    let answered = false;
+
+    goOnBtn.addEventListener("click", () => {
+      step1.classList.add("hidden");
+      step2.classList.remove("hidden");
+      song.play();
+      startHearts();
+      startFloating();
+    });
+
+    yesButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        step2.classList.add("hidden");
+        step3.classList.remove("hidden");
+      });
+    });
+
+    function startFloating() {
+      yesButtons.forEach(btn => {
+        moveRandom(btn);
+        setInterval(() => moveRandom(btn), 2000 + Math.random() * 1000);
+      });
+    }
+
+    function moveRandom(btn) {
+      const container = step2.getBoundingClientRect();
+      const padding = 20;
+
+      const maxX = container.width - btn.offsetWidth - padding;
+      const maxY = container.height - btn.offsetHeight - padding;
+
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function startHearts() {
+      const hearts = ["💖","💗","💘","❤️"];
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-float");
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 150);
+    }
+  </script>
+</body>
+</html>
